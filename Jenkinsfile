@@ -48,7 +48,7 @@ pipeline {
 
         stage('SonarQube Analysis') {
             steps {
-                withSonarQubeEnv('SonarQube') {
+                withSonarQubeEnv('SonarQube-Local') {
                     bat 'mvn sonar:sonar -Dsonar.projectKey=2ia-app'
                 }
             }
