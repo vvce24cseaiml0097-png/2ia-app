@@ -46,6 +46,12 @@ pipeline {
             }
         }
 
+        stage('Docker Run') {
+            steps {
+                bat 'docker run --rm %DOCKER_IMAGE%:latest'
+            }
+        }
+
         stage('SonarQube Analysis') {
             steps {
                 withCredentials([string(credentialsId: 'sonar-token', variable: 'SONAR_TOKEN')]) {
