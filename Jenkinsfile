@@ -2,27 +2,39 @@ pipeline {
     agent any
 
     tools {
-        maven 'Maven3'
-        jdk 'JDK17'
+        maven 'maven3'
+        jdk 'JDK25'
     }
 
     environment {
-        DOCKER_IMAGE = "sonushree156/2ia-app"
+        DOCKER_IMAGE = "YOUR_DOCKERHUB_USERNAME/2ia-app"
     }
 
     stages {
         stage('Checkout') {
-            steps { checkout scm }
+            steps {
+                checkout scm
+            }
         }
+
         stage('Maven Clean') {
-            steps { bat 'mvn clean' }
+            steps {
+                bat 'mvn clean'
+            }
         }
+
         stage('Maven Build') {
-            steps { bat 'mvn package' }
+            steps {
+                bat 'mvn package'
+            }
         }
+
         stage('Docker Build') {
-            steps { bat 'docker build -t %DOCKER_IMAGE%:latest .' }
+            steps {
+                bat 'docker build -t %DOCKER_IMAGE%:latest .'
+            }
         }
+
         stage('Docker Push') {
             steps {
                 withCredentials([usernamePassword(credentialsId: 'dockerhub-creds',
@@ -33,6 +45,7 @@ pipeline {
                 }
             }
         }
+
         stage('SonarQube Analysis') {
             steps {
                 withSonarQubeEnv('SonarQube') {
