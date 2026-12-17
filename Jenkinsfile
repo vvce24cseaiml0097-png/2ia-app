@@ -7,7 +7,7 @@ pipeline {
     }
 
     environment {
-        DOCKER_IMAGE = "YOUR_DOCKERHUB_USERNAME/2ia-app"
+        DOCKER_IMAGE = "sonushree156/2ia-app"
     }
 
     stages {
